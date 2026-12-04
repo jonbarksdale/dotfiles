@@ -96,6 +96,6 @@ else
         else .[$e.key] = $e.value
         end
       );
-    deepmerge($base) | del(.hooks.SessionStart)
+    deepmerge($base)
   '
 fi
