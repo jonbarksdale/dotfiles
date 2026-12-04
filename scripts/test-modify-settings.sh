@@ -45,6 +45,8 @@ work_input="$(jq -n --arg c "$COSMOS" --arg rex "$REX_HOOK" '{
   hooks: {SessionStart: [{hooks: [{type: "command", command: $rex, timeout: 5}]}]}
 }')"
 out="$(run "$work_input")"
+assert "custom statusLine is preserved" "$out" ".statusLine.command == \"$COSMOS\""
+assert "custom statusLine gets no ccstatusline hooks" "$out" "($ccs_hooks) | not"
 assert "custom statusLine still gets notifier hooks" "$out" "$notifier_hooks"
 assert "SessionStart rex hook is preserved" "$out" ".hooks.SessionStart[0].hooks[0].command | test(\"rex __internal session-start\")"
 

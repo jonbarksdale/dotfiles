@@ -35,7 +35,25 @@ BASE_SETTINGS='
           }
         ]
       }
-    ],
+    ]
+  },
+  "enabledPlugins": {
+    "security-guidance@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true
+  },
+  "alwaysThinkingEnabled": true
+}
+'
+
+# Default status line, seeded only on machines that have no statusLine or
+# already use ccstatusline. Machines with a different statusLine (e.g. a work
+# machine with its own status line) keep theirs and do not get these hooks,
+# which exist only to feed ccstatusline.
+CCSTATUSLINE_SETTINGS='
+{
+  "hooks": {
     "PreToolUse": [
       {
         "matcher": "Skill",
@@ -62,40 +80,35 @@ BASE_SETTINGS='
     "type": "command",
     "command": "bunx ccstatusline@latest",
     "padding": 0
-  },
-  "enabledPlugins": {
-    "security-guidance@claude-plugins-official": true,
-    "code-review@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true
-  },
-  "alwaysThinkingEnabled": true
+  }
 }
 '
 
 # Read existing settings from stdin (chezmoi pipes current file contents)
 EXISTING="$(cat)"
-
-if [ -z "$EXISTING" ] || [ "$EXISTING" = "{}" ]; then
-  # No existing file — use base settings as-is
-  echo "$BASE_SETTINGS" | jq .
-else
-  # Deep-merge: base settings * existing, then overlay base top-level keys.
-  # Strategy:
-  #   1. Start with existing (preserves machine-specific keys like effortLevel)
-  #   2. Multiply with base to get deep merge (existing enabledPlugins entries kept)
-  #   3. Then overwrite non-object base keys to enforce our values
-  echo "$EXISTING" | jq --argjson base "$BASE_SETTINGS" '
-    # Deep merge: for object values, merge keys; for non-objects, base wins
-    def deepmerge(b):
-      . as $a |
-      b | to_entries | reduce .[] as $e (
-        $a;
-        if ($e.value | type) == "object" and (.[$e.key] | type) == "object"
-        then .[$e.key] = (.[$e.key] | deepmerge($e.value))
-        else .[$e.key] = $e.value
-        end
-      );
-    deepmerge($base)
-  '
+if [ -z "$EXISTING" ]; then
+  EXISTING='{}'
 fi
+
+# Strategy:
+#   1. Start with existing (preserves machine-specific keys like effortLevel)
+#   2. Deep-merge base into it (existing enabledPlugins entries kept)
+#   3. Deep-merge ccstatusline settings only if statusLine is unset or
+#      already ccstatusline
+echo "$EXISTING" | jq --argjson base "$BASE_SETTINGS" --argjson ccs "$CCSTATUSLINE_SETTINGS" '
+  # Deep merge: for object values, merge keys; for non-objects, base wins
+  def deepmerge(b):
+    . as $a |
+    b | to_entries | reduce .[] as $e (
+      $a;
+      if ($e.value | type) == "object" and (.[$e.key] | type) == "object"
+      then .[$e.key] = (.[$e.key] | deepmerge($e.value))
+      else .[$e.key] = $e.value
+      end
+    );
+  deepmerge($base)
+  | if (.statusLine == null or .statusLine.command == $ccs.statusLine.command)
+    then deepmerge($ccs)
+    else .
+    end
+'
