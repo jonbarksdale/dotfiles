@@ -123,6 +123,12 @@ else
   zsh_config_error "sheldon not found - plugins will not be loaded"
 fi
 
+# Claude Code snapshots shell functions but not arrays, so the ls plugin's wrappers lose exa_params and
+# pass eza an empty path (exit 2). Agent shells get the plain commands instead.
+if [[ -n "$CLAUDECODE" ]]; then
+  unfunction ls l la ll lla lt lta 2>/dev/null
+fi
+
 # Aliases/functions
 
 alias df='df -h'
