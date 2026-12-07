@@ -24,6 +24,9 @@ if [ -d "$HOME/.local/bin" ]; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
+# Opt out of the .NET CLI's usage telemetry
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+
 # Source local profile overrides (e.g., from work dotfiles repo)
 if [ -f "$HOME/.profile.local" ]; then
     . "$HOME/.profile.local"
