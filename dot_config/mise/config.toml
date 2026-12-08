@@ -17,7 +17,20 @@ gradle = "latest"
 go = "latest"
 
 # Node.js CLI tools (installed globally via npm)
-"npm:@mermaid-js/mermaid-cli" = "latest"  # mmdc for diagram rendering
+# chromium-bidi (via puppeteer) is published through Chrome's release pipeline without npm provenance.
+# The exact-version entries are old releases whose publish time the Artifact Registry mirror reports as
+# its ingestion time (2026), which makes the trust check see them as newer than later trusted releases.
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", trust_policy_excludes = [
+  "chromium-bidi",
+  "@swc/helpers@0.5.23",
+  "escalade@3.2.0",
+  "get-caller-file@2.0.5",
+  "marked@4.3.0",
+  "path-data-parser@0.1.0",
+  "safer-buffer@2.1.2",
+  "ts-dedent@2.2.0",
+  "y18n@5.0.8",
+] }  # mmdc for diagram rendering
 "npm:ccusage" = "latest"
 "npm:@code-insights/cli" = { version = "latest", allow_builds = ["better-sqlite3"] }
 aube = "latest"
