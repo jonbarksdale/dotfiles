@@ -25,3 +25,7 @@
 
 # Unreferenced context files
 .claude/contexts
+
+# Skills superseded by Claude Code harness behavior
+.claude/skills/tool-usage
+.claude/skills/preflight
