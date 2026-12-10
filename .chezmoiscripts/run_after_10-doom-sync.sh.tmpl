@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ABOUTME: Syncs Doom Emacs environment and packages after dotfiles are applied
-# ABOUTME: Runs 'doom env' to generate environment variables and 'doom sync' to sync packages
+# ABOUTME: Runs 'doom sync --env' to sync packages and regenerate the envvar file
 
 set -euo pipefail
 
@@ -18,12 +18,9 @@ fi
 
 echo "Syncing Doom Emacs..."
 
-# Generate Doom environment variables
-echo "Generating Doom environment..."
-"$DOOM_BIN" env
-
-# Sync Doom packages
-echo "Syncing Doom packages..."
-"$DOOM_BIN" sync
+# Sync Doom packages and regenerate the envvar file (doom 2.1+ no longer
+# writes it from 'doom env')
+echo "Syncing Doom packages and environment..."
+"$DOOM_BIN" sync --env
 
 echo "✓ Doom Emacs synced successfully"
