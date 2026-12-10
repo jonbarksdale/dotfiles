@@ -19,3 +19,9 @@
 
 # Writing standards moved into the technical-writing skill
 .claude/contexts/technical-writing.md
+
+# Merged into technical-writing (5249cf5) but never removed from ~
+.claude/skills/doc-review
+
+# Unreferenced context files
+.claude/contexts
