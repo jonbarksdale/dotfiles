@@ -29,5 +29,5 @@ Return structured assessment:
 
 # VERIFICATION
 - Check that all six output sections are addressed
-- Verify gaps section contains substantive concerns (not just "none identified")
+- If the gaps section reports none, state what was checked to reach that conclusion
 - Confirm honest_assessment rating matches the gaps identified
