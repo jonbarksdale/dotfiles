@@ -40,7 +40,7 @@ BASE_SETTINGS='
   "enabledPlugins": {
     "security-guidance@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": true
   },
   "alwaysThinkingEnabled": true
