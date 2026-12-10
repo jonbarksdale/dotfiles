@@ -14,7 +14,6 @@
 BASE_SETTINGS='
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "includeCoAuthoredBy": false,
   "hooks": {
     "Notification": [
       {
@@ -95,6 +94,10 @@ fi
 #   2. Deep-merge base into it (existing enabledPlugins entries kept)
 #   3. Deep-merge ccstatusline settings only if statusLine is unset or
 #      already ccstatusline
+#   4. Set commit/PR attribution by machine type: work machines keep Claude
+#      Code's default Co-Authored-By trailer and PR line, others turn them off.
+#      The deprecated includeCoAuthoredBy key is removed so it cannot shadow
+#      the default.
 echo "$EXISTING" | jq --argjson base "$BASE_SETTINGS" --argjson ccs "$CCSTATUSLINE_SETTINGS" '
   # Deep merge: for object values, merge keys; for non-objects, base wins
   def deepmerge(b):
@@ -111,4 +114,10 @@ echo "$EXISTING" | jq --argjson base "$BASE_SETTINGS" --argjson ccs "$CCSTATUSLI
     then deepmerge($ccs)
     else .
     end
+  | del(.includeCoAuthoredBy)
+{{- if .work }}
+  | del(.attribution)
+{{- else }}
+  | .attribution = false
+{{- end }}
 '
