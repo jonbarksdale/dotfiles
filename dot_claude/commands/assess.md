@@ -22,8 +22,8 @@ Return structured assessment:
 - "honest_assessment": Overall quality rating (Poor/Fair/Good/Excellent) with justification
 
 # CONSTRAINTS
-- NEVER inflate quality - be honest about shortcomings
-- NEVER skip the gaps_and_risks section
+- Rate quality as it is; the shortcomings are what the reader needs from this review
+- Include the gaps_and_risks section in every assessment
 - If something wasn't tested, say so explicitly
 - Highlight errors of omission (what should exist but doesn't)
 
