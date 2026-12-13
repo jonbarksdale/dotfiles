@@ -205,13 +205,12 @@ The `init` function is the correct place for `vim.g.*` variables - it runs at st
    rm -rf ~/.local/state/nvim/lazy ~/.local/share/nvim/lazy/plugin-name
    ```
 
-# CRITICAL RULES
+# Rules
 
-- **ALWAYS verify plugin repo exists** before writing config
-- **ALWAYS check keymap conflicts** before adding bindings
-- **ALWAYS use ABOUTME comments** in plugin files
-- **ALWAYS use `ft=` with `<leader>m` bindings** to restrict to filetype
-- **NEVER use `<leader>t`** - reserved for Neotest
-- **PREFER `<leader>m`** for file-type-specific bindings
-- **PREFER `ft = {...}`** for lazy loading by filetype
-- **CREATE test files** for interactive plugins
+- Verify the plugin repo exists before writing config
+- Check for keymap conflicts before adding bindings
+- Put ABOUTME comments in plugin files
+- Pair `<leader>m` bindings with `ft=` so they apply only to that filetype
+- Leave `<leader>t` alone: it is reserved for Neotest
+- Prefer `<leader>m` for filetype-specific bindings, and `ft = {...}` for lazy loading by filetype
+- Create test files for interactive plugins
