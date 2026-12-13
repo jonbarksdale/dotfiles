@@ -57,25 +57,15 @@ cd ~/.local/share/dotfiles-work
 
 ## Machine-Specific Configuration
 
-After `chezmoi init`, create `~/.config/chezmoi/chezmoi.yaml` to configure machine-specific behavior:
-
-```yaml
-diff:
-  pager: "delta"
-
-git:
-  autoCommit: false
-  autoPush: false
-
-data:
-  # Set to true on machines with a Claude Max subscription.
-  # Controls whether session usage, weekly usage, and reset timer
-  # widgets appear in the ccstatusline status bar.
-  hasClaudeSubscription: true   # or false for work/no-subscription machines
-```
+`chezmoi init` generates `~/.config/chezmoi/chezmoi.yaml` from `.chezmoi.yaml.tmpl`, prompting once
+for each machine-specific value below. Re-running `chezmoi init` keeps the answers already given. To
+answer without a TTY, pass `--promptBool "<prompt text>=<value>"`: chezmoi matches on the prompt's text,
+not the variable name. Don't edit the generated file by hand:
+`chezmoi init` regenerates it and drops any key the template doesn't define.
 
 | Variable | Values | Effect |
 |----------|--------|--------|
+| `work` | `true` / `false` | `true` leaves Claude Code commit attribution at its default; `false` turns it off |
 | `hasClaudeSubscription` | `true` / `false` | Show/hide Claude usage widgets in status line |
 
 ## What Gets Installed

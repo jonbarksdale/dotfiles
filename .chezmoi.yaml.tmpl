@@ -1,9 +1,11 @@
 # ABOUTME: Chezmoi configuration file for managing dotfiles across multiple machines
-# ABOUTME: Uses delta for diffs, disables auto-commit/push, and records whether this is a work machine
+# ABOUTME: Uses delta for diffs, disables auto-commit/push, and records machine type and Claude subscription
 {{- $work := promptBoolOnce . "work" "Is this a work machine" }}
+{{- $hasClaudeSubscription := promptBoolOnce . "hasClaudeSubscription" "Does this machine use a Claude subscription (shows usage widgets in the status line)" }}
 
 data:
   work: {{ $work }}
+  hasClaudeSubscription: {{ $hasClaudeSubscription }}
 
 diff:
   pager: "delta"
