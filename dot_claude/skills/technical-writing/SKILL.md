@@ -29,7 +29,8 @@ When reviewing documentation, check:
 ## Document Quality
 
 - Lint markdown with `markdownlint-cli2`
-- 120 character line limit
+- 120 character line limit for files in a repo. Not for text pasted into GitHub (PR bodies, issues, comments):
+  GitHub keeps the line breaks, so write each paragraph or list item on one line
 - Consistent heading hierarchy
 - Code blocks with language specifier
 

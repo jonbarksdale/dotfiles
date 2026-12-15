@@ -110,7 +110,8 @@ Vague qualifiers that should be replaced with specifics:
 
 ### Markdown Linting
 
-- Line length: 120 characters max
+- Line length: 120 characters max for files in a repo. GitHub PR bodies, issues and comments keep their line
+  breaks, so don't wrap those: one line per paragraph or list item
 - One blank line between sections
 - Consistent heading hierarchy (don't skip levels)
 - Code blocks with language specifier
