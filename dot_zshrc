@@ -30,7 +30,12 @@ set nomatch
 set autocd
 set autopushd
 
-export CDPATH=".:~"
+# Not exported: child shells inherit an exported CDPATH, and bash prints the
+# directory when CDPATH resolves `cd dir`, corrupting `$(cd dir && pwd)` in scripts.
+# typeset +x also clears an export inherited from an older parent shell.
+# The array form expands ~; the quoted string ".:~" kept it literal, so it never matched.
+cdpath=(. ~)
+typeset +x CDPATH
 
 set correct
 
