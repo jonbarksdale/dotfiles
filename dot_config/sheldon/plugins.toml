@@ -39,6 +39,11 @@ github = "Aloxaf/fzf-tab"
 [plugins.yazi-zoxide]
 github = 'fdw/yazi-zoxide-zsh'
 
+# provides is-true and safe-compdef, which the ls plugin calls; ls only loads
+# it itself under zpm, so it must precede ls here
+[plugins.zpm-helpers]
+github = "zpm-zsh/helpers"
+
 # sets up aliases and uses eza when available
 [plugins.ls]
 github = "zpm-zsh/ls"
